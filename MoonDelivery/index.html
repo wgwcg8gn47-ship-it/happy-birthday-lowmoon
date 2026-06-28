@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moon Air : Special Flight 0629</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="night-mode">
+  <div class="sky">
+    <div id="stars"></div>
+
+    <img src="images/cloud1.png" class="cloud cloud1" />
+    <img src="images/cloud2.png" class="cloud cloud2" />
+    <img src="images/full_moon.png" id="fullMoon" class="moon full-moon" />
+    <img src="images/crescent_moon.png" id="crescentMoon" class="moon crescent-moon hidden" />
+    <img src="images/plane.png" id="plane" class="plane" />
+    <img src="images/postoffice.png" id="postoffice" class="postoffice hidden" />
+    <img src="images/rabbit.png" id="rabbit" class="rabbit hidden" />
+  </div>
+
+  <main class="app">
+    <section id="airport" class="scene active">
+      <div class="panel boarding-panel">
+        <p class="system">MOON AIR SYSTEM</p>
+        <h1>Moon Air</h1>
+        <p class="subtitle">Special Flight 0629</p>
+
+        <div class="ticket">
+          <div><span>PASSENGER</span><b id="name"></b></div>
+          <div><span>DATE</span><b>2026.06.29</b></div>
+          <div><span>FLIGHT</span><b>MA0629</b></div>
+          <div><span>DESTINATION</span><b>MOON POST OFFICE</b></div>
+          <div><span>GATE</span><b>MOON-29</b></div>
+          <div><span>ZONE</span><b>29</b></div>
+          <div><span>SEAT</span><b>29A / WINDOW</b></div>
+          <div><span>BOARDING</span><b>20:30</b></div>
+          <div><span>STATUS</span><b id="flightStatus">NOW BOARDING</b></div>
+        </div>
+
+        <button onclick="startJourney()">Board Flight</button>
+      </div>
+    </section>
+
+    <section id="postOfficeScene" class="scene">
+      <div class="panel">
+        <p class="system">ARRIVED // MOON POST OFFICE</p>
+        <h1>달 우체국</h1>
+        <p>도착한 편지를 전부 읽으면 낮에 뜨는 마지막 편지가 해금됩니다.</p>
+
+        <div class="progress">
+          <span id="progressText"></span>
+          <div class="bar"><div id="barFill"></div></div>
+        </div>
+
+        <div id="mailbox" class="mailbox"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="letterModal" class="modal hidden">
+    <div class="letter-paper">
+      <h2 id="letterTitle"></h2>
+      <div id="letterText"></div>
+      <button onclick="closeLetter()">편지 접기</button>
+    </div>
+  </div>
+
+  <div id="ending" class="ending hidden">
+    <div class="ending-card">
+      <h1 id="endingTitle">HAPPY BIRTHDAY</h1>
+      <p id="endingText">모든 편지 배송 완료.</p>
+      <p id="endingSub"></p>
+    </div>
+  </div>
+
+  <script src="letters.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
